@@ -14,7 +14,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/racing_sans_one"
         android:gravity="center"
-        android:text="Welcom to \nGRID MASTER"
+        android:text="Welcome to \nGRID MASTER"
         android:textColor="@color/white"
         android:textSize="35sp"
         app:layout_constraintBottom_toTopOf="@+id/regTxt"

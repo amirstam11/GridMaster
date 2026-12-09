@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.example.gridmaster;
 
 import org.junit.Test;
 

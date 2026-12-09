@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.example.gridmaster;
 
 import android.os.Bundle;
 
