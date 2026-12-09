@@ -33,9 +33,10 @@ android {
 
 dependencies {
 
+    implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.material)
-    implementation("com.google.android.material:material:1.x.x")
+
     implementation(libs.activity)
     implementation(libs.constraintlayout)
     testImplementation(libs.junit)
