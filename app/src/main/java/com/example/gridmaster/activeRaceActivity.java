@@ -81,7 +81,12 @@ public class activeRaceActivity extends AppCompatActivity {
                 laps.setText("lap " + currentLap[0]);
                 parts.setText("part " + currentPart[0]);
 
-                ////----------> Adding code here <----------\\\\
+                ////----------> Add code here <----------\\\\
+                race.overtake(3);
+                position1.setText(race.getGrid().get(0).getName());
+                position2.setText(race.getGrid().get(1).getName());
+                position3.setText(race.getGrid().get(2).getName());
+                position4.setText(race.getGrid().get(3).getName());
 
                 currentPart[0]++;
 

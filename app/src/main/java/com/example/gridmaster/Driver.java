@@ -26,4 +26,6 @@ public class Driver {
     public String getName() {
         return name;
     }
+    public int getOverTakeing(){return overTakeing;}
+    public int getDefending(){return defending;}
 }

@@ -2,6 +2,8 @@ package com.example.gridmaster;
 
 import java.util.ArrayList;
 
+import kotlin.random.Random;
+
 public class Race {
     private ArrayList<Driver> grid;
     private Track track;
@@ -17,8 +19,22 @@ public class Race {
     public int getLaps(){return this.laps;}
     public Track getTrack(){return this.track;}
 
-    private void overtake(){
+    public void overtake(int i){
         //0.7*power + 0.3*tyres
         //50 + 1.5*(attack - defend)
+
+        int tyres = 70;
+        double attackPower = (this.grid.get(i).getOverTakeing())*0.7 + tyres*0.3;
+        double defendPower = (this.grid.get(i-1).getDefending())*0.7 + tyres*0.3;
+        double chance = 50 + 1.5*(attackPower-defendPower);
+
+        int random = (int)(Math.random()*101);
+        if (random <= chance){
+            Driver attacker = this.grid.get(i);
+            Driver defender = this.grid.get(i-1);
+
+            this.grid.set(i, defender);
+            this.grid.set(i-1, attacker);
+        }
     }
 }
