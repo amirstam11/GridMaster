@@ -3,6 +3,7 @@ package com.example.gridmaster;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -15,6 +16,7 @@ import java.util.ArrayList;
 
 public class activeRaceActivity extends AppCompatActivity {
     TextView position1, position2, position3, position4, parts, laps;
+    Button overtakeBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +52,8 @@ public class activeRaceActivity extends AppCompatActivity {
         position3.setText(race.getGrid().get(2).getName());
         position4.setText(race.getGrid().get(3).getName());
 
+
+
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             racing(race);
         }, 5000);
@@ -60,6 +64,9 @@ public class activeRaceActivity extends AppCompatActivity {
     public void racing(Race race){
         parts = findViewById(R.id.parts);
         laps = findViewById(R.id.laps);
+        overtakeBtn = findViewById(R.id.overtakeButton);
+        overtakeBtn.setEnabled(false);
+
 
         Handler handler = new Handler(Looper.getMainLooper());
         int totalLaps = race.getLaps();
@@ -74,6 +81,13 @@ public class activeRaceActivity extends AppCompatActivity {
         Runnable raceStep = new Runnable() {
             @Override
             public void run() {
+                overtakeBtn.setEnabled(true);
+                position1.setText(race.getGrid().get(0).getName());
+                position2.setText(race.getGrid().get(1).getName());
+                position3.setText(race.getGrid().get(2).getName());
+                position4.setText(race.getGrid().get(3).getName());
+
+
                 if (currentLap[0] > totalLaps){
                     return;
                 }
@@ -82,11 +96,11 @@ public class activeRaceActivity extends AppCompatActivity {
                 parts.setText("part " + currentPart[0]);
 
                 ////----------> Add code here <----------\\\\
-                race.overtake(3);
-                position1.setText(race.getGrid().get(0).getName());
-                position2.setText(race.getGrid().get(1).getName());
-                position3.setText(race.getGrid().get(2).getName());
-                position4.setText(race.getGrid().get(3).getName());
+                overtakeBtn.setOnClickListener(view -> {
+                    race.overtake(3);
+
+                });
+                overtakeBtn.setEnabled(false);
 
                 currentPart[0]++;
 
