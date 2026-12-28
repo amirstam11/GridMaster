@@ -9,17 +9,17 @@ public class Driver {
     private int defending;
     private int qualifying;
     private int raceStart;
-    private int tyreManagement;
+    private int tireManagement;
     private double timeGap;
 
-    public Driver(String name, int series, int overTakeing, int defending, int qualifying, int raceStart, int tyreManagement){
+    public Driver(String name, int series, int overTakeing, int defending, int qualifying, int raceStart, int tireManagement){
         this.name = name;
         this.series = series;
         this.overTakeing = overTakeing;
         this.defending = defending;
         this.qualifying = qualifying;
         this.raceStart = raceStart;
-        this.tyreManagement = tyreManagement;
+        this.tireManagement = tireManagement;
         this.timeGap = 0;
     }
 

@@ -20,12 +20,12 @@ public class Race {
     public Track getTrack(){return this.track;}
 
     public void overtake(int i){
-        //0.7*power + 0.3*tyres
+        //0.7*power + 0.3*tires
         //50 + 1.5*(attack - defend)
 
-        int tyres = 70;
-        double attackPower = (this.grid.get(i).getOverTakeing())*0.7 + tyres*0.3;
-        double defendPower = (this.grid.get(i-1).getDefending())*0.7 + tyres*0.3;
+        int tires = 70;
+        double attackPower = (this.grid.get(i).getOverTakeing())*0.7 + tires*0.3;
+        double defendPower = (this.grid.get(i-1).getDefending())*0.7 + tires*0.3;
         double chance = 50 + 1.5*(attackPower-defendPower);
 
         int random = (int)(Math.random()*101);

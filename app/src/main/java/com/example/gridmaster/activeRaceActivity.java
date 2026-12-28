@@ -46,6 +46,8 @@ public class activeRaceActivity extends AppCompatActivity {
         position2 = findViewById(R.id.driver2);
         position3 = findViewById(R.id.driver3);
         position4 = findViewById(R.id.driver4);
+        overtakeBtn = findViewById(R.id.overtakeButton);
+        overtakeBtn.setEnabled(false);
 
         position1.setText(race.getGrid().get(0).getName());
         position2.setText(race.getGrid().get(1).getName());
@@ -58,15 +60,12 @@ public class activeRaceActivity extends AppCompatActivity {
             racing(race);
         }, 5000);
 
-
     }
 
     public void racing(Race race){
         parts = findViewById(R.id.parts);
         laps = findViewById(R.id.laps);
-        overtakeBtn = findViewById(R.id.overtakeButton);
-        overtakeBtn.setEnabled(false);
-
+        overtakeBtn.setEnabled(true);
 
         Handler handler = new Handler(Looper.getMainLooper());
         int totalLaps = race.getLaps();
@@ -81,11 +80,11 @@ public class activeRaceActivity extends AppCompatActivity {
         Runnable raceStep = new Runnable() {
             @Override
             public void run() {
-                overtakeBtn.setEnabled(true);
                 position1.setText(race.getGrid().get(0).getName());
                 position2.setText(race.getGrid().get(1).getName());
                 position3.setText(race.getGrid().get(2).getName());
                 position4.setText(race.getGrid().get(3).getName());
+                overtakeBtn.setEnabled(true);
 
 
                 if (currentLap[0] > totalLaps){
@@ -98,9 +97,8 @@ public class activeRaceActivity extends AppCompatActivity {
                 ////----------> Add code here <----------\\\\
                 overtakeBtn.setOnClickListener(view -> {
                     race.overtake(3);
-
+                    overtakeBtn.setEnabled(false);
                 });
-                overtakeBtn.setEnabled(false);
 
                 currentPart[0]++;
 
@@ -116,6 +114,6 @@ public class activeRaceActivity extends AppCompatActivity {
             }
         };
         handler.postDelayed(raceStep, 2000);
-
+        overtakeBtn.setEnabled(false);
     }
 }
