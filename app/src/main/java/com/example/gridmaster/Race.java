@@ -1,5 +1,7 @@
 package com.example.gridmaster;
 
+import android.util.Log;
+
 import java.util.ArrayList;
 
 import kotlin.random.Random;
@@ -36,5 +38,6 @@ public class Race {
             this.grid.set(i, defender);
             this.grid.set(i-1, attacker);
         }
+        Log.i("overTakingChance", "the chance: " + chance + "     the random is: " + random);
     }
 }
