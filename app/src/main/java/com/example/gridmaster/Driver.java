@@ -11,8 +11,10 @@ public class Driver {
     private int raceStart;
     private int tireManagement;
     private double timeGap;
+    private boolean isUser;
+    private int firstSecond;
 
-    public Driver(String name, int series, int overTakeing, int defending, int qualifying, int raceStart, int tireManagement){
+    public Driver(String name, int series, int overTakeing, int defending, int qualifying, int raceStart, int tireManagement, boolean isUser, int firstSecond){
         this.name = name;
         this.series = series;
         this.overTakeing = overTakeing;
@@ -21,6 +23,12 @@ public class Driver {
         this.raceStart = raceStart;
         this.tireManagement = tireManagement;
         this.timeGap = 0;
+        this.isUser = isUser;
+        if (this.isUser){
+            this.firstSecond = firstSecond;
+        } else {
+            this.firstSecond = 0;
+        }
     }
 
     public String getName() {

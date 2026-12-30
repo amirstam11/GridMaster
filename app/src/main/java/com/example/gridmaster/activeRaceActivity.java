@@ -16,7 +16,7 @@ import java.util.ArrayList;
 
 public class activeRaceActivity extends AppCompatActivity {
     TextView position1, position2, position3, position4, parts, laps;
-    Button overtakeBtn;
+    Button D2overtakeBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,10 +28,10 @@ public class activeRaceActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        Driver driver1 = new Driver("max", 1, 35, 25, 40, 20, 30);
-        Driver driver2 = new Driver("lewis", 1, 27, 17, 22, 12, 32);
-        Driver driver3 = new Driver("george", 1, 32, 12, 17, 22, 27);
-        Driver driver4 = new Driver("fernando", 1, 33, 18, 13, 28, 23);
+        Driver driver1 = new Driver("max", 1, 35, 25, 40, 20, 30, true, 1);
+        Driver driver2 = new Driver("lewis", 1, 27, 17, 22, 12, 32, false, 0);
+        Driver driver3 = new Driver("george", 1, 32, 12, 17, 22, 27, false, 0);
+        Driver driver4 = new Driver("fernando", 1, 33, 18, 13, 28, 23, true, 2);
 
         ArrayList<Driver> grid = new ArrayList<>();
         grid.add(driver1);
@@ -46,8 +46,8 @@ public class activeRaceActivity extends AppCompatActivity {
         position2 = findViewById(R.id.driver2);
         position3 = findViewById(R.id.driver3);
         position4 = findViewById(R.id.driver4);
-        overtakeBtn = findViewById(R.id.overtakeButton);
-        overtakeBtn.setEnabled(false);
+        D2overtakeBtn = findViewById(R.id.D1overtakeButton);
+        D2overtakeBtn.setEnabled(false);
 
         position1.setText(race.getGrid().get(0).getName());
         position2.setText(race.getGrid().get(1).getName());
@@ -65,7 +65,7 @@ public class activeRaceActivity extends AppCompatActivity {
     public void racing(Race race){
         parts = findViewById(R.id.parts);
         laps = findViewById(R.id.laps);
-        overtakeBtn.setEnabled(true);
+        D2overtakeBtn.setEnabled(true);
 
         Handler handler = new Handler(Looper.getMainLooper());
         int totalLaps = race.getLaps();
@@ -84,7 +84,7 @@ public class activeRaceActivity extends AppCompatActivity {
                 position2.setText(race.getGrid().get(1).getName());
                 position3.setText(race.getGrid().get(2).getName());
                 position4.setText(race.getGrid().get(3).getName());
-                overtakeBtn.setEnabled(true);
+                D2overtakeBtn.setEnabled(true);
 
 
                 if (currentLap[0] > totalLaps){
@@ -95,9 +95,9 @@ public class activeRaceActivity extends AppCompatActivity {
                 parts.setText("part " + currentPart[0]);
 
                 ////----------> Add code here <----------\\\\
-                overtakeBtn.setOnClickListener(view -> {
+                D2overtakeBtn.setOnClickListener(view -> {
                     race.overtake(3);
-                    overtakeBtn.setEnabled(false);
+                    D2overtakeBtn.setEnabled(false);
                 });
 
                 currentPart[0]++;
@@ -114,6 +114,6 @@ public class activeRaceActivity extends AppCompatActivity {
             }
         };
         handler.postDelayed(raceStep, 2000);
-        overtakeBtn.setEnabled(false);
+        D2overtakeBtn.setEnabled(false);
     }
 }
